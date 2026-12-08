@@ -1,154 +1,135 @@
-# BendeharaKu — Sistem Manajemen Keuangan Kelas
+<div align="center">
 
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat&logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat&logo=mysql&logoColor=white)
-![Architecture](https://img.shields.io/badge/Architecture-MVC-orange)
+<img src="./.github/banner.svg" alt="BendeharaKu banner" width="100%" />
 
-**BendeharaKu** adalah aplikasi manajemen keuangan kelas berbasis web dengan desain premium modern. Dibangun menggunakan pola arsitektur **Model-View-Controller (MVC)**, aplikasi ini membantu bendahara kelas mencatat iuran, pemasukan, dan pengeluaran secara transparan, akuntabel, dan sistematis — lengkap dengan dukungan **Google Sign-In**.
+**Aplikasi web untuk mencatat kas kelas secara transparan, akuntabel, dan rapi.**
 
----
+[![PHP](https://img.shields.io/badge/PHP-Native-777BB4?style=flat&logo=php&logoColor=white)](https://www.php.net)
+[![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat&logo=mysql&logoColor=white)](https://www.mysql.com)
+[![Architecture](https://img.shields.io/badge/Architecture-MVC-4f46e5?style=flat)](#struktur-project)
+[![Google Sign-In](https://img.shields.io/badge/Google-Sign--In-4285F4?style=flat&logo=google&logoColor=white)](https://developers.google.com/identity/gsi/web)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-## Preview Antarmuka
+[Laporkan Bug](https://github.com/Raditt10/bendehara-ku/issues) · [Ajukan Fitur](https://github.com/Raditt10/bendehara-ku/issues)
 
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <img src="screenshot/home.png" alt="Landing Page" width="100%">
-      <br><sub><b>Landing Page</b></sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="screenshot/login.png" alt="Halaman Login" width="100%">
-      <br><sub><b>Halaman Login</b></sub>
-    </td>
-  </tr>
-</table>
+</div>
 
 ---
 
-## Deskripsi Project
+## Daftar Isi
 
-BendeharaKu memisahkan logika bisnis, antarmuka pengguna, dan akses database demi kode yang bersih dan mudah dikembangkan.
+- [Tentang Project](#tentang-project)
+- [Preview](#preview)
+- [Fitur](#fitur)
+- [Tech Stack](#tech-stack)
+- [Struktur Project](#struktur-project)
+- [Memulai](#memulai)
+- [Lisensi](#lisensi)
 
-- **Transparansi:** Seluruh anggota dapat melihat rekapitulasi keuangan secara real-time.
-- **Manajemen Data:** Kelola data siswa, riwayat iuran mingguan, pemasukan, dan pengeluaran.
-- **Keamanan:** Autentikasi berbasis sesi + Google OAuth untuk akses yang aman.
-- **Responsif:** Desain mobile-first dengan floating action buttons dan card-based layout di HP.
+## Tentang Project
 
----
+**BendeharaKu** adalah aplikasi manajemen keuangan kelas berbasis web. Bendahara dapat mencatat iuran mingguan, pemasukan, dan pengeluaran, sementara seluruh anggota kelas dapat melihat rekapitulasinya secara real-time.
+
+Aplikasi dibangun dengan PHP native menggunakan pola **Model-View-Controller (MVC)**, sehingga logika bisnis, tampilan, dan akses database terpisah dengan jelas.
+
+## Preview
+
+<div align="center">
+
+<img src="./.github/preview.svg" alt="Preview: Landing Page dan Halaman Login" width="100%" />
+
+</div>
+
+## Fitur
+
+| Fitur | Deskripsi |
+|-------|-----------|
+| **Dashboard** | Ringkasan saldo, total pemasukan, total pengeluaran, grafik transaksi bulanan, dan pembayaran iuran terbaru. |
+| **Manajemen Siswa** | CRUD data siswa (nama, NIS, nomor HP) dengan pencarian berdasarkan nama atau NIS. Khusus admin. |
+| **Pemasukan & Pengeluaran** | Catat transaksi beserta bukti foto/dokumen, dengan filter per tahun. |
+| **Laporan Kas** | Rekap iuran mingguan per siswa per bulan, filter bulan dan status pembayaran, edit/hapus langsung dari tabel. |
+| **Ekspor Spreadsheet** | Ekspor laporan ke format yang bisa dibuka di Excel atau Google Spreadsheet. |
+| **Autentikasi** | Login berbasis sesi dengan NIS, atau lewat Google Sign-In (OAuth 2.0). |
+| **Responsif** | Tampilan mobile-first dengan card layout dan floating action button di HP. |
 
 ## Tech Stack
 
-| Layer        | Teknologi                                            |
-| ------------ | ---------------------------------------------------- |
-| Language     | PHP Native                                           |
-| Architecture | MVC (Model-View-Controller)                          |
-| Database     | MySQL                                                |
-| Frontend     | HTML5, Vanilla CSS3, JavaScript (ES6)                |
-| Auth         | Session-based + Google Identity Services (OAuth 2.0) |
-| Server       | Apache (XAMPP / Laragon)                             |
-| Export       | PHP → Google Spreadsheet (CSV/Excel)                 |
+| Layer | Teknologi |
+|-------|-----------|
+| Bahasa | PHP Native |
+| Arsitektur | MVC (Model-View-Controller) |
+| Database | MySQL |
+| Frontend | HTML5, CSS3, JavaScript (ES6) |
+| Autentikasi | Session + Google Identity Services (OAuth 2.0) |
+| Server | Apache (XAMPP / Laragon) |
 
----
-
-## Fitur Utama
-
-### Dashboard
-
-- Ringkasan total saldo, total pemasukan, total pengeluaran.
-- Grafik statistik transaksi bulanan.
-- Informasi pembayaran iuran terbaru.
-
-### Manajemen Siswa (Admin)
-
-- CRUD data siswa (nama, NIS, nomor HP).
-- Pencarian siswa berdasarkan nama atau NIS.
-- Floating action button untuk tambah data di mobile.
-
-### Pemasukan & Pengeluaran
-
-- Catat dan kelola data pemasukan dari berbagai sumber.
-- Catat pengeluaran beserta bukti foto/dokumen.
-- Filter berdasarkan tahun.
-- Ekspor ke Spreadsheet (Excel).
-
-### Laporan Kas
-
-- Rekapitulasi pembayaran iuran mingguan per siswa per bulan.
-- Filter berdasarkan bulan dan status pembayaran.
-- Ekspor laporan ke Spreadsheet.
-- Admin dapat mengedit/hapus data langsung dari tabel.
-
----
-
-## Struktur Folder
+## Struktur Project
 
 ```text
-bendeharaKu/
+bendehara-ku/
 ├── app/
-│   ├── Controllers/        # Logika aplikasi (AuthController)
-│   ├── Models/             # Koneksi database (Database.php)
+│   ├── Controllers/        # AuthController, BaseController
+│   ├── Models/             # Database.php (koneksi database)
 │   └── Views/
-│       ├── admin/          # Halaman khusus admin (add/edit)
-│       ├── partials/       # Header, Footer, Warning modal
+│       ├── admin/          # Form tambah/edit siswa, pemasukan, pengeluaran, laporan
+│       ├── partials/       # Header, footer, modal peringatan
 │       ├── dashboard.php
+│       ├── students.php
 │       ├── income.php
 │       ├── expenses.php
 │       ├── report.php
-│       ├── students.php
 │       ├── profile.php
+│       ├── edit_profile.php
 │       ├── login.php
 │       └── register.php
-├── config/                 # Konfigurasi database
+├── config/
+│   └── config.php          # Konfigurasi database
 ├── public/
-│   ├── index.php           # Router utama + Landing Page
-│   ├── assets/css/         # File CSS global (base.css)
+│   ├── index.php           # Router utama + landing page
+│   ├── export_report.php   # Handler ekspor laporan
+│   ├── assets/css/         # Stylesheet global
 │   └── images/             # Logo dan aset gambar
-├── export_report.php       # Handler ekspor ke Spreadsheet
-├── update_contact.php      # Handler update kontak
-├── db_bendehara.sql        # Dump database MySQL
-└── README.md
+├── screenshot/             # Screenshot untuk README
+└── index.php               # Redirect ke public/index.php
 ```
 
----
+## Memulai
 
-## Instalasi & Setup
+### Prasyarat
 
-### 1. Clone Repository
+- PHP 7.4 atau lebih baru
+- MySQL / MariaDB
+- Apache, misalnya lewat [XAMPP](https://www.apachefriends.org) atau [Laragon](https://laragon.org)
 
-```bash
-git clone https://github.com/Raditt10/bendeharaKu.git
-cd bendeharaKu
-```
+### Instalasi
 
-### 2. Pindahkan ke Server Lokal
+1. **Clone repository** ke folder `htdocs` (XAMPP) atau `www` (Laragon).
 
-Pindahkan folder project ke `htdocs` (XAMPP) atau `www` (Laragon).
+   ```bash
+   git clone https://github.com/Raditt10/bendehara-ku.git
+   ```
 
-### 3. Setup Database
+2. **Siapkan database.** Buat database `db_bendehara` lewat phpMyAdmin. Aplikasi memakai tabel `users`, `siswa`, `iuran`, `pemasukan`, dan `pengeluaran`.
 
-- Buka **phpMyAdmin**.
-- Buat database baru bernama `db_bendehara`.
-- Import file `db_bendehara.sql` dari root folder.
+   > File dump SQL tidak disertakan di repository ini, jadi tabel perlu dibuat sendiri.
 
-### 4. Konfigurasi Koneksi
+3. **Atur koneksi database** di `config/config.php`:
 
-Edit file `config/config.php`:
+   ```php
+   define('DB_HOST', 'localhost');
+   define('DB_USER', 'root');
+   define('DB_PASS', '');
+   define('DB_NAME', 'db_bendehara');
+   ```
 
-```php
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_NAME', 'db_bendehara');
-```
+4. **Atur Google Sign-In (opsional).** Ganti nilai `data-client_id` di `app/Views/login.php` dengan Client ID dari [Google Cloud Console](https://console.cloud.google.com/).
 
-### 5. Konfigurasi Google OAuth (Opsional)
+5. **Jalankan aplikasi** dengan membuka:
 
-Ganti `data-client_id` di `app/Views/login.php` dengan Client ID Google OAuth milik Anda dari [Google Cloud Console](https://console.cloud.google.com/).
+   ```
+   http://localhost/bendehara-ku/
+   ```
 
-### 6. Jalankan Aplikasi
+## Lisensi
 
-Buka browser dan akses:
-
-```
-http://localhost/bendeharaKu/public/
-```
+Didistribusikan di bawah lisensi MIT. Lihat [LICENSE](LICENSE) untuk detail.
